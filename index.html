@@ -38,7 +38,7 @@ footer a{color:#fff;font-weight:700}
 </style>
 </head>
 <body>
-<nav><div class="logo">TAXI <span>LIVE</span></div><span><a href="#booking">Booking</a><a href="#cars">Choose a car</a><a href="#user">User Account</a><a href="#driver">Driver Account</a><a href="/privacy/">Privacy</a></span></nav>
+<nav><div class="logo">TAXI <span>LIVE</span></div><span><a href="#login">Login</a><a href="#booking">Booking</a><a href="#cars">Choose a car</a><a href="#user">User Account</a><a href="#driver">Driver Account</a><a href="/privacy/">Privacy</a></span></nav>
 <section class="hero">
 <div>
 <span class="badge">30+ Screens • Coming Soon</span>
@@ -58,8 +58,28 @@ footer a{color:#fff;font-weight:700}
 </div>
 </section>
 <main>
+<section id="login">
+<h2 class="sec">Login</h2>
+<div class="grid">
+<div class="card">
+<label>Login as</label>
+<select id="ltype"><option>User</option><option>Driver</option></select>
+<label>Your name</label><input id="lname" placeholder="Enter your name">
+<label>Mobile number</label><input id="lmobile" placeholder="03xx xxxxxxx">
+<p><button class="btn" onclick="doLogin()">Login</button></p>
+<p class="small" id="lmsg">Login first, then booking will open. New user/driver? Create your account below.</p>
+</div>
+<div class="card darkcard">
+<h2 style="margin-top:0;color:#fff">Welcome to Taxi Live</h2>
+<p>1. Login first</p>
+<p>2. Then book your taxi</p>
+<p>3. Booking comes on WhatsApp</p>
+<p>Every user and every driver has their own account and their own details.</p>
+</div>
+</div>
+</section>
 <section id="booking">
-<h2 class="sec">Booking</h2>
+<h2 class="sec">Booking</h2><p class="small" id="bookmsg">Please login first to open booking.</p>
 <div class="grid">
 <div class="card">
 <label>From</label><select id="from"><option>Umerkot</option><option>Mirpurkhas</option><option>Hyderabad</option><option>Karachi</option></select>
@@ -147,6 +167,26 @@ footer a{color:#fff;font-weight:700}
 <footer>TAXI LIVE by Asif Noor<br><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms</a><br>© 2027 Asif Noor</footer>
 <script>
 function val(id){return document.getElementById(id).value}
+function setBooking(open){
+ document.querySelectorAll('#booking input,#booking select,#booking button').forEach(function(e){e.disabled=!open});
+ document.getElementById('bookmsg').textContent=open?'You are logged in. Now book your taxi.':'Please login first to open booking.';
+}
+function doLogin(){
+ if(!val('lname')||!val('lmobile')){document.getElementById('lmsg').textContent='Please write your name and mobile number.';return;}
+ localStorage.setItem('taxilive_login',JSON.stringify({type:val('ltype'),name:val('lname'),mobile:val('lmobile')}));
+ document.getElementById('name').value=val('lname');
+ document.getElementById('mobile').value=val('lmobile');
+ document.getElementById('lmsg').textContent='Welcome, '+val('lname')+' ('+val('ltype')+'). Booking is open below.';
+ setBooking(true);
+ location.hash='booking';
+}
+window.addEventListener('load',function(){
+ try{var u=JSON.parse(localStorage.getItem('taxilive_login')||'null');
+ if(u){document.getElementById('ltype').value=u.type;document.getElementById('lname').value=u.name;document.getElementById('lmobile').value=u.mobile;
+ document.getElementById('name').value=u.name;document.getElementById('mobile').value=u.mobile;
+ document.getElementById('lmsg').textContent='Welcome back, '+u.name+' ('+u.type+'). Booking is open below.';setBooking(true);return;}}catch(e){}
+ setBooking(false);
+});
 function booking(){
  var body="Taxi Live Booking%0AFrom: "+val('from')+"%0ATo: "+val('to')+"%0ADate: "+val('date')+"%0ATime: "+val('time')+"%0APeople: "+val('people')+"%0AName: "+encodeURIComponent(val('name'))+"%0AMobile: "+encodeURIComponent(val('mobile'));
  location.href="https://wa.me/923406758952?text="+body;
