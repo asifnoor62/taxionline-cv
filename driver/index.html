@@ -33,6 +33,7 @@ footer{background:#04231e;color:#cfe8df;text-align:center;padding:30px 20px;line
 <p>Your car is visible to passengers only while Live mode is ON.</p></div>
 <div class="card">
 <label>Driver name</label><input id="dname" placeholder="Full name">
+<label>Gmail</label><input id="dgmail" type="email" placeholder="yourname@gmail.com">
 <label>Mobile / WhatsApp number</label><input id="dmobile" placeholder="03xx xxxxxxx">
 <label>City</label><select id="dcity"><option>Umerkot</option><option>Mirpurkhas</option><option>Hyderabad</option><option>Karachi</option></select>
 <label>Car model</label><input id="dcar" placeholder="For example: Suzuki Mehran / Toyota Corolla">
@@ -46,6 +47,6 @@ footer{background:#04231e;color:#cfe8df;text-align:center;padding:30px 20px;line
 function val(id){return document.getElementById(id).value}
 var WA='https://wa.me/923406758952?text=';
 </script><script>
-function sendDriver(){var body="Taxi Live Driver Account%0AName: "+encodeURIComponent(val('dname'))+"%0AMobile: "+encodeURIComponent(val('dmobile'))+"%0ACity: "+val('dcity')+"%0ACar: "+encodeURIComponent(val('dcar'))+"%0APlate: "+encodeURIComponent(val('dplate'))+"%0AAC: "+val('dac')+"%0ASeats: "+val('dseats')+"%0ARoute: "+encodeURIComponent(val('droute'));
+function sendDriver(){var body="Taxi Live Driver Account%0AName: "+encodeURIComponent(val('dname'))+"%0AGmail: "+encodeURIComponent(val('dgmail'))+"%0AMobile: "+encodeURIComponent(val('dmobile'))+"%0ACity: "+val('dcity')+"%0ACar: "+encodeURIComponent(val('dcar'))+"%0APlate: "+encodeURIComponent(val('dplate'))+"%0AAC: "+val('dac')+"%0ASeats: "+val('dseats')+"%0ARoute: "+encodeURIComponent(val('droute'));
 location.href=WA+body;}
 </script></body></html>
