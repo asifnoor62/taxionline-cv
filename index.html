@@ -3,75 +3,165 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Taxi Live — Live Taxis on the Umerkot to Karachi Route</title>
-<meta name="description" content="Taxi Live by Asif Noor. Passengers see taxis travelling towards Karachi and request a pickup along the route. Drivers see the passenger location and distance.">
+<title>Taxi Live — Taxi Booking App | Umerkot to Karachi</title>
+<meta name="description" content="Taxi Live by Asif Noor. See live taxis on the Umerkot, Mirpurkhas, Hyderabad and Karachi route. Drivers create their own account and add their own details.">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f8f5;color:#14301f}
-nav{background:#145c32;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-nav b{font-size:20px}nav a{color:#fff;text-decoration:none;margin-left:16px;font-weight:600}
-header{background:#1B7A43;color:#fff;padding:64px 20px 52px;text-align:center}
-h1{margin:0;font-size:48px}.tag{font-size:20px;opacity:.95;max-width:680px;margin:16px auto 0;line-height:1.5}
-.badge{display:inline-block;margin-top:22px;background:#fff;color:#1B7A43;font-weight:800;padding:9px 20px;border-radius:999px}
-.route{margin:28px auto 0;max-width:760px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:18px;font-size:18px;font-weight:700;line-height:1.7}
-main{max-width:920px;margin:0 auto;padding:30px 20px 52px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.card{background:#fff;border:1px solid #dcebe1;border-radius:16px;padding:22px}
-h2{color:#1B7A43;margin:8px 0 14px;font-size:28px}h3{color:#1B7A43;margin-top:0}
-p,li{font-size:17px;line-height:1.6}li{margin:8px 0}
-.step{font-size:34px;font-weight:800;color:#1B7A43}
-a{color:#1B7A43;font-weight:700}
-footer{background:#145c32;color:#fff;text-align:center;padding:28px 20px;line-height:1.8}
-footer a{color:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#dff5ec;color:#063b32}
+nav{padding:16px 22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-size:26px;font-weight:900;letter-spacing:.5px}.logo span{color:#00a651}
+nav a{color:#063b32;text-decoration:none;margin-left:16px;font-weight:700}
+.hero{max-width:1100px;margin:0 auto;padding:34px 22px 10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;align-items:center}
+h1{font-size:56px;line-height:1.02;margin:0}h1 span{color:#00a651}
+.tag{font-size:20px;line-height:1.55;color:#24584d}
+.badge{display:inline-block;background:#00c853;color:#fff;font-weight:800;padding:10px 22px;border-radius:999px}
+.btn{display:inline-block;background:#00c853;color:#fff!important;text-decoration:none;font-weight:800;padding:16px 30px;border-radius:999px;border:0;font-size:17px;cursor:pointer}
+.btn.dark{background:#063b32}
+.phone{background:#fff;border-radius:38px;box-shadow:0 22px 45px rgba(0,60,45,.25);padding:24px;max-width:380px;margin:0 auto;width:100%}
+.phone h2{font-size:30px;margin:8px 0}
+.search{background:#f1f6f4;border-radius:999px;padding:15px 18px;color:#6d837d}
+.map{height:230px;border-radius:24px;margin-top:16px;position:relative;background:repeating-linear-gradient(90deg,#eef4f1 0 44px,#d7e2de 44px 46px),repeating-linear-gradient(0deg,#eef4f1 0 44px,#d7e2de 44px 46px)}
+.route{position:absolute;left:44px;bottom:42px;width:170px;height:130px;border-left:6px solid #2196f3;border-bottom:6px solid #2196f3;border-radius:0 0 0 30px}
+.pin{position:absolute;width:18px;height:18px;border-radius:50%;background:#2196f3;border:4px solid #fff}
+main{max-width:1100px;margin:0 auto;padding:26px 22px 56px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:#fff;border-radius:26px;padding:24px;box-shadow:0 10px 26px rgba(0,60,45,.10)}
+h2.sec{font-size:34px;margin:34px 0 16px}
+.taxi{font-size:84px;text-align:center;line-height:1.15}
+.row{display:flex;justify-content:space-between;background:#f6faf8;border-radius:16px;padding:14px;margin-top:10px;font-weight:700}
+label{display:block;font-weight:800;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:15px;border:2px solid #cfe6dc;border-radius:16px;font-size:16px;background:#fff;color:#063b32}
+.darkcard{background:#063b32;color:#fff}.darkcard p,.darkcard li{color:#cfe8df}
+p,li{font-size:17px;line-height:1.6}
+footer{background:#04231e;color:#cfe8df;text-align:center;padding:30px 20px;line-height:1.9}
+footer a{color:#fff;font-weight:700}
+.small{font-size:14px;color:#52766d}
 </style>
 </head>
 <body>
-<nav><b>Taxi Live</b><span><a href="#how">How it works</a><a href="#drivers">Drivers</a><a href="#passengers">Passengers</a><a href="/privacy/">Privacy</a></span></nav>
-<header>
-<h1>Taxi Live</h1>
+<nav><div class="logo">TAXI <span>LIVE</span></div><span><a href="#booking">Booking</a><a href="#cars">Choose a car</a><a href="#user">User Account</a><a href="#driver">Driver Account</a><a href="/privacy/">Privacy</a></span></nav>
+<section class="hero">
+<div>
+<span class="badge">30+ Screens • Coming Soon</span>
+<h1>TAXI <span>LIVE</span><br>Taxi Booking App</h1>
 <p class="tag">See which taxis are coming to Karachi today, where each taxi has reached, and request a pickup along the route.</p>
-<div class="badge">Coming Soon — by Asif Noor</div>
-<div class="route">Umerkot → Mirpurkhas → Hyderabad → Karachi</div>
-</header>
+<p><strong>Umerkot → Mirpurkhas → Hyderabad → Karachi</strong></p>
+<a class="btn" href="#booking">Book Now</a>
+<a class="btn dark" href="#driver">Create Driver Account</a>
+<p class="small">by Asif Noor</p>
+</div>
+<div class="phone">
+<div class="small">Welcome</div>
+<h2>Where do you want to go?</h2>
+<div class="search">🔍 Umerkot → Karachi</div>
+<div class="map"><div class="route"></div><div class="pin" style="left:36px;bottom:164px"></div><div class="pin" style="right:52px;bottom:34px;background:#00c853"></div></div>
+<div class="row"><span>🚕 Live Cars</span><span>On route</span></div>
+</div>
+</section>
 <main>
-<section id="how">
-<h2>How it works</h2>
+<section id="booking">
+<h2 class="sec">Booking</h2>
 <div class="grid">
-<div class="card"><div class="step">1</div><h3>Driver goes Live</h3><p>The driver starts the trip and turns Live on. Passengers can see the taxi, its route and where it has reached.</p></div>
-<div class="card"><div class="step">2</div><h3>Passenger requests pickup</h3><p>A passenger on the route sends a “Mujhe Bhi Le Chalo” request with the exact pickup location.</p></div>
-<div class="card"><div class="step">3</div><h3>Driver decides</h3><p>The driver sees the passenger location and distance, then accepts or declines. Chat stays inside the app.</p></div>
+<div class="card">
+<label>From</label><select id="from"><option>Umerkot</option><option>Mirpurkhas</option><option>Hyderabad</option><option>Karachi</option></select>
+<label>To</label><select id="to"><option>Karachi</option><option>Hyderabad</option><option>Mirpurkhas</option><option>Umerkot</option></select>
+<label>Date</label><input type="date" id="date">
+<label>Time</label><input type="time" id="time">
+<label>Passengers</label><input type="number" id="people" min="1" value="1">
+<label>Full car or seat</label><select id="type"><option>Full Car</option><option>One Seat</option></select>
+<label>Your name</label><input id="name" placeholder="Enter your name">
+<label>Mobile number</label><input id="mobile" placeholder="03xx xxxxxxx">
+<p><button class="btn" onclick="booking()">Send Booking</button></p>
+<p class="small">Booking is sent by email for now. WhatsApp booking is coming soon.</p>
+</div>
+<div class="card" id="cars">
+<h2 style="margin-top:0">Choose a car</h2>
+<div class="taxi">🚕</div>
+<div class="row"><span>Full Car</span><span>Fare coming soon</span></div>
+<div class="row"><span>One Seat</span><span>Fare coming soon</span></div>
+<div class="row"><span>AC Car</span><span>Seats by driver</span></div>
+<p>Every driver creates their own account and adds their own car, seats, AC and route details. Only Live drivers will appear here.</p>
+</div>
 </div>
 </section>
-<section>
-<h2>For drivers and passengers</h2>
+<section id="user">
+<h2 class="sec">Create User Account</h2>
 <div class="grid">
-<div class="card" id="drivers"><h3>For Drivers</h3><ul>
-<li>Your own driver ID and profile</li>
-<li>Live mode only when you turn it on</li>
-<li>Pickup requests with passenger location and distance</li>
-<li>Daily photo and video status</li>
-<li>Saved customer contacts</li>
-<li>In-app chat</li>
-</ul></div>
-<div class="card" id="passengers"><h3>For Passengers</h3><ul>
-<li>See live taxis coming towards Karachi</li>
-<li>See where each taxi has reached</li>
-<li>Request pickup along the route</li>
-<li>View driver profile and daily status</li>
-<li>Chat with the driver inside the app</li>
+<div class="card">
+<h2 style="margin-top:0">Every user, their own account</h2>
+<p>Every user (passenger) creates their own account and adds their own details:</p>
+<ul>
+<li>Your name and mobile number</li>
+<li>Your city</li>
+<li>Your photo (in the app)</li>
 <li>Save favourite drivers</li>
-</ul></div>
+<li>Your booking history</li>
+</ul>
+<p>A user's exact location is shared only with the driver they send a pickup request to.</p>
+</div>
+<div class="card">
+<label>User name</label><input id="uname" placeholder="Full name">
+<label>Mobile / WhatsApp number</label><input id="umobile" placeholder="03xx xxxxxxx">
+<label>City</label><select id="ucity"><option>Umerkot</option><option>Mirpurkhas</option><option>Hyderabad</option><option>Karachi</option></select>
+<p><button class="btn" onclick="userAccount()">Send User Account Details</button></p>
+<p class="small">Details are sent by email for now. In the app, users will create their own account.</p>
+</div>
+</div>
+</section>
+<section id="driver">
+<h2 class="sec">Create Driver Account</h2>
+<div class="grid">
+<div class="card darkcard">
+<h2 style="margin-top:0;color:#fff">Every driver, their own account</h2>
+<p>Every driver creates their own account and adds their own details:</p>
+<ul>
+<li>Your name and mobile number</li>
+<li>Your car: model, colour, number plate</li>
+<li>AC or non-AC, number of seats</li>
+<li>Your route and city</li>
+<li>Your photo and car photo</li>
+<li>Daily photo and video status</li>
+</ul>
+<p>Your car is visible to passengers only while Live mode is ON.</p>
+</div>
+<div class="card">
+<label>Driver name</label><input id="dname" placeholder="Full name">
+<label>Mobile / WhatsApp number</label><input id="dmobile" placeholder="03xx xxxxxxx">
+<label>City</label><select id="dcity"><option>Umerkot</option><option>Mirpurkhas</option><option>Hyderabad</option><option>Karachi</option></select>
+<label>Car model</label><input id="dcar" placeholder="For example: Suzuki Mehran / Toyota Corolla">
+<label>Car number plate</label><input id="dplate" placeholder="Number plate">
+<label>AC?</label><select id="dac"><option>AC</option><option>Non-AC</option></select>
+<label>Number of seats</label><input type="number" id="dseats" min="1" value="4">
+<label>Route</label><select id="droute"><option>Umerkot → Karachi</option><option>Mirpurkhas → Karachi</option><option>Hyderabad → Karachi</option><option>Karachi → Umerkot</option></select>
+<p><button class="btn" onclick="driver()">Send Driver Account Details</button></p>
+<p class="small">Details are sent by email for now. In the app, drivers will create their own account.</p>
+</div>
 </div>
 </section>
 <section>
-<h2>Safe and private</h2>
+<h2 class="sec">Safe and private</h2>
 <div class="card"><p>A driver's live location is shown only while Live mode is on. A passenger's exact location is shared only with the driver they send a pickup request to. Each user's data is saved with their own account.</p>
-<p><a href="/privacy/">Read the Privacy Policy</a> · <a href="/terms/">Terms</a></p></div>
+<p><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms</a></p></div>
 </section>
 <section>
-<h2>Contact</h2>
+<h2 class="sec">Contact</h2>
 <div class="card"><p>Developer: <strong>Asif Noor</strong><br>Email: <a href="mailto:asifalikhemani@gmail.com">asifalikhemani@gmail.com</a></p></div>
 </section>
 </main>
-<footer>Taxi Live by Asif Noor<br><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms</a><br>© 2027 Asif Noor</footer>
+<footer>TAXI LIVE by Asif Noor<br><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms</a><br>© 2027 Asif Noor</footer>
+<script>
+function val(id){return document.getElementById(id).value}
+function booking(){
+ var body="Taxi Live Booking%0AFrom: "+val('from')+"%0ATo: "+val('to')+"%0ADate: "+val('date')+"%0ATime: "+val('time')+"%0APeople: "+val('people')+"%0AType: "+val('type')+"%0AName: "+encodeURIComponent(val('name'))+"%0AMobile: "+encodeURIComponent(val('mobile'));
+ location.href="mailto:asifalikhemani@gmail.com?subject=Taxi%20Live%20Booking&body="+body;
+}
+function userAccount(){
+ var body="Taxi Live User Account%0AName: "+encodeURIComponent(val('uname'))+"%0AMobile: "+encodeURIComponent(val('umobile'))+"%0ACity: "+val('ucity');
+ location.href="mailto:asifalikhemani@gmail.com?subject=Taxi%20Live%20User%20Account&body="+body;
+}
+function driver(){
+ var body="Taxi Live Driver Account%0AName: "+encodeURIComponent(val('dname'))+"%0AMobile: "+encodeURIComponent(val('dmobile'))+"%0ACity: "+val('dcity')+"%0ACar: "+encodeURIComponent(val('dcar'))+"%0APlate: "+encodeURIComponent(val('dplate'))+"%0AAC: "+val('dac')+"%0ASeats: "+val('dseats')+"%0ARoute: "+encodeURIComponent(val('droute'));
+ location.href="mailto:asifalikhemani@gmail.com?subject=Taxi%20Live%20Driver%20Account&body="+body;
+}
+</script>
 </body>
 </html>
