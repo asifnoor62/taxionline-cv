@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Driver Account — Taxi Live</title><meta name="description" content="Taxi Live by Asif Noor. Umerkot, Mirpurkhas, Hyderabad and Karachi taxi booking.">
+<script src="https://accounts.google.com/gsi/client" async defer></script><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#dff5ec;color:#063b32}
+nav{padding:16px 22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-size:26px;font-weight:900}.logo span{color:#00a651}nav a{color:#063b32;text-decoration:none;margin-left:14px;font-weight:700}
+main{max-width:1100px;margin:0 auto;padding:26px 22px 56px}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;align-items:center;padding-top:20px}
+h1{font-size:56px;line-height:1.02;margin:10px 0}h1 span{color:#00a651}.tag{font-size:20px;line-height:1.55;color:#24584d}
+.badge{display:inline-block;background:#00c853;color:#fff;font-weight:800;padding:10px 22px;border-radius:999px}
+.btn{display:inline-block;background:#00c853;color:#fff!important;text-decoration:none;font-weight:800;padding:16px 30px;border-radius:999px;border:0;font-size:17px;cursor:pointer;margin:6px 6px 6px 0}
+.btn.dark{background:#063b32}
+.phone{background:#fff;border-radius:38px;box-shadow:0 22px 45px rgba(0,60,45,.25);padding:24px;max-width:380px;margin:0 auto;width:100%}
+.phone h2{font-size:30px;margin:8px 0}.search{background:#f1f6f4;border-radius:999px;padding:15px 18px;color:#6d837d}
+.map{height:230px;border-radius:24px;margin-top:16px;position:relative;background:repeating-linear-gradient(90deg,#eef4f1 0 44px,#d7e2de 44px 46px),repeating-linear-gradient(0deg,#eef4f1 0 44px,#d7e2de 44px 46px)}
+.route{position:absolute;left:44px;bottom:42px;width:170px;height:130px;border-left:6px solid #2196f3;border-bottom:6px solid #2196f3;border-radius:0 0 0 30px}
+.pin{position:absolute;width:18px;height:18px;border-radius:50%;background:#2196f3;border:4px solid #fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:#fff;border-radius:26px;padding:24px;box-shadow:0 10px 26px rgba(0,60,45,.10)}
+h2.sec{font-size:36px;margin:10px 0 16px}.taxi{font-size:84px;text-align:center;line-height:1.15}
+.row{display:flex;justify-content:space-between;background:#f6faf8;border-radius:16px;padding:14px;margin-top:10px;font-weight:700}
+label{display:block;font-weight:800;margin:14px 0 6px}
+input,select{width:100%;padding:15px;border:2px solid #cfe6dc;border-radius:16px;font-size:16px;background:#fff;color:#063b32}
+.darkcard{background:#063b32;color:#fff}.darkcard p,.darkcard li{color:#cfe8df}
+p,li{font-size:17px;line-height:1.6}.small{font-size:14px;color:#52766d}
+footer{background:#04231e;color:#cfe8df;text-align:center;padding:30px 20px;line-height:1.9}footer a{color:#fff;font-weight:700}</style></head>
+<body><nav><div class="logo">TAXI <span>LIVE</span></div><span><a href="/">Home</a><a href="/login/">Login</a><a href="/live/">Live Cars</a><a href="/booking/">Booking</a><a href="/user/">User Account</a><a href="/driver/">Driver Account</a><a href="/privacy/">Privacy</a></span></nav><main>
+<h2 class="sec">Create Driver Account</h2><div class="grid">
+<div class="card darkcard"><h2 style="margin-top:0;color:#fff">Every driver, their own account</h2>
+<p>Every driver creates their own account and adds their own details:</p>
+<ul><li>Your name and mobile number</li><li>Your car: model, colour, number plate</li>
+<li>AC or non-AC, number of seats</li><li>Your route and city</li>
+<li>Your photo and car photo</li><li>Daily photo and video status</li></ul>
+<p>Your car is visible to passengers only while Live mode is ON.</p></div>
+<div class="card">
+<label>Driver name</label><input id="dname" placeholder="Full name">
+<label>Mobile / WhatsApp number</label><input id="dmobile" placeholder="03xx xxxxxxx">
+<label>City</label><select id="dcity"><option>Umerkot</option><option>Mirpurkhas</option><option>Hyderabad</option><option>Karachi</option></select>
+<label>Car model</label><input id="dcar" placeholder="For example: Suzuki Mehran / Toyota Corolla">
+<label>Car number plate</label><input id="dplate" placeholder="Number plate">
+<label>AC?</label><select id="dac"><option>AC</option><option>Non-AC</option></select>
+<label>Number of seats</label><input type="number" id="dseats" min="1" value="4">
+<label>Route</label><select id="droute"><option>Umerkot → Karachi</option><option>Mirpurkhas → Karachi</option><option>Hyderabad → Karachi</option><option>Karachi → Umerkot</option></select>
+<p><button class="btn" onclick="sendDriver()">Send Driver Account Details</button></p>
+<p class="small">Details will open in WhatsApp. In the app, drivers will create their own account.</p></div></div>
+</main><footer>TAXI LIVE by Asif Noor<br><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms</a><br>© 2027 Asif Noor</footer><script>
+function val(id){return document.getElementById(id).value}
+var WA='https://wa.me/923406758952?text=';
+</script><script>
+function sendDriver(){var body="Taxi Live Driver Account%0AName: "+encodeURIComponent(val('dname'))+"%0AMobile: "+encodeURIComponent(val('dmobile'))+"%0ACity: "+val('dcity')+"%0ACar: "+encodeURIComponent(val('dcar'))+"%0APlate: "+encodeURIComponent(val('dplate'))+"%0AAC: "+val('dac')+"%0ASeats: "+val('dseats')+"%0ARoute: "+encodeURIComponent(val('droute'));
+location.href=WA+body;}
+</script></body></html>
