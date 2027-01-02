@@ -32,6 +32,7 @@ footer{background:#04231e;color:#cfe8df;text-align:center;padding:30px 20px;line
 <p>A user's exact location is shared only with the driver they send a pickup request to.</p></div>
 <div class="card">
 <label>User name</label><input id="uname" placeholder="Full name">
+<label>Gmail</label><input id="ugmail" type="email" placeholder="yourname@gmail.com">
 <label>Mobile / WhatsApp number</label><input id="umobile" placeholder="03xx xxxxxxx">
 <label>City</label><select id="ucity"><option>Umerkot</option><option>Mirpurkhas</option><option>Hyderabad</option><option>Karachi</option></select>
 <p><button class="btn" onclick="sendUser()">Send User Account Details</button></p>
@@ -40,6 +41,6 @@ footer{background:#04231e;color:#cfe8df;text-align:center;padding:30px 20px;line
 function val(id){return document.getElementById(id).value}
 var WA='https://wa.me/923406758952?text=';
 </script><script>
-function sendUser(){var body="Taxi Live User Account%0AName: "+encodeURIComponent(val('uname'))+"%0AMobile: "+encodeURIComponent(val('umobile'))+"%0ACity: "+val('ucity');
+function sendUser(){var body="Taxi Live User Account%0AName: "+encodeURIComponent(val('uname'))+"%0AGmail: "+encodeURIComponent(val('ugmail'))+"%0AMobile: "+encodeURIComponent(val('umobile'))+"%0ACity: "+val('ucity');
 location.href=WA+body;}
 </script></body></html>
