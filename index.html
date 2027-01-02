@@ -66,18 +66,15 @@ footer a{color:#fff;font-weight:700}
 <label>To</label><select id="to"><option>Karachi</option><option>Hyderabad</option><option>Mirpurkhas</option><option>Umerkot</option></select>
 <label>Date</label><input type="date" id="date">
 <label>Time</label><input type="time" id="time">
-<label>Passengers</label><input type="number" id="people" min="1" value="1">
-<label>Full car or seat</label><select id="type"><option>Full Car</option><option>One Seat</option></select>
+<label>Passengers (add yourself)</label><input type="number" id="people" min="1" value="1">
 <label>Your name</label><input id="name" placeholder="Enter your name">
 <label>Mobile number</label><input id="mobile" placeholder="03xx xxxxxxx">
 <p><button class="btn" onclick="booking()">Send Booking</button></p>
-<p class="small">Booking is sent by email for now. WhatsApp booking is coming soon.</p>
+<p class="small">Booking will open in WhatsApp and come straight to Taxi Live.</p>
 </div>
 <div class="card" id="cars">
 <h2 style="margin-top:0">Choose a car</h2>
 <div class="taxi">🚕</div>
-<div class="row"><span>Full Car</span><span>Fare coming soon</span></div>
-<div class="row"><span>One Seat</span><span>Fare coming soon</span></div>
 <div class="row"><span>AC Car</span><span>Seats by driver</span></div>
 <p>Every driver creates their own account and adds their own car, seats, AC and route details. Only Live drivers will appear here.</p>
 </div>
@@ -103,7 +100,7 @@ footer a{color:#fff;font-weight:700}
 <label>Mobile / WhatsApp number</label><input id="umobile" placeholder="03xx xxxxxxx">
 <label>City</label><select id="ucity"><option>Umerkot</option><option>Mirpurkhas</option><option>Hyderabad</option><option>Karachi</option></select>
 <p><button class="btn" onclick="userAccount()">Send User Account Details</button></p>
-<p class="small">Details are sent by email for now. In the app, users will create their own account.</p>
+<p class="small">Details will open in WhatsApp. In the app, users will create their own account.</p>
 </div>
 </div>
 </section>
@@ -133,7 +130,7 @@ footer a{color:#fff;font-weight:700}
 <label>Number of seats</label><input type="number" id="dseats" min="1" value="4">
 <label>Route</label><select id="droute"><option>Umerkot → Karachi</option><option>Mirpurkhas → Karachi</option><option>Hyderabad → Karachi</option><option>Karachi → Umerkot</option></select>
 <p><button class="btn" onclick="driver()">Send Driver Account Details</button></p>
-<p class="small">Details are sent by email for now. In the app, drivers will create their own account.</p>
+<p class="small">Details will open in WhatsApp. In the app, drivers will create their own account.</p>
 </div>
 </div>
 </section>
@@ -144,23 +141,23 @@ footer a{color:#fff;font-weight:700}
 </section>
 <section>
 <h2 class="sec">Contact</h2>
-<div class="card"><p>Developer: <strong>Asif Noor</strong><br>Email: <a href="mailto:asifalikhemani@gmail.com">asifalikhemani@gmail.com</a></p></div>
+<div class="card"><p>Developer: <strong>Asif Noor</strong><br>WhatsApp / Call: <a href="https://wa.me/923406758952">0340 6758952</a><br>Email: <a href="mailto:asifalikhemani@gmail.com">asifalikhemani@gmail.com</a></p></div>
 </section>
 </main>
 <footer>TAXI LIVE by Asif Noor<br><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms</a><br>© 2027 Asif Noor</footer>
 <script>
 function val(id){return document.getElementById(id).value}
 function booking(){
- var body="Taxi Live Booking%0AFrom: "+val('from')+"%0ATo: "+val('to')+"%0ADate: "+val('date')+"%0ATime: "+val('time')+"%0APeople: "+val('people')+"%0AType: "+val('type')+"%0AName: "+encodeURIComponent(val('name'))+"%0AMobile: "+encodeURIComponent(val('mobile'));
- location.href="mailto:asifalikhemani@gmail.com?subject=Taxi%20Live%20Booking&body="+body;
+ var body="Taxi Live Booking%0AFrom: "+val('from')+"%0ATo: "+val('to')+"%0ADate: "+val('date')+"%0ATime: "+val('time')+"%0APeople: "+val('people')+"%0AName: "+encodeURIComponent(val('name'))+"%0AMobile: "+encodeURIComponent(val('mobile'));
+ location.href="https://wa.me/923406758952?text="+body;
 }
 function userAccount(){
  var body="Taxi Live User Account%0AName: "+encodeURIComponent(val('uname'))+"%0AMobile: "+encodeURIComponent(val('umobile'))+"%0ACity: "+val('ucity');
- location.href="mailto:asifalikhemani@gmail.com?subject=Taxi%20Live%20User%20Account&body="+body;
+ location.href="https://wa.me/923406758952?text="+body;
 }
 function driver(){
  var body="Taxi Live Driver Account%0AName: "+encodeURIComponent(val('dname'))+"%0AMobile: "+encodeURIComponent(val('dmobile'))+"%0ACity: "+val('dcity')+"%0ACar: "+encodeURIComponent(val('dcar'))+"%0APlate: "+encodeURIComponent(val('dplate'))+"%0AAC: "+val('dac')+"%0ASeats: "+val('dseats')+"%0ARoute: "+encodeURIComponent(val('droute'));
- location.href="mailto:asifalikhemani@gmail.com?subject=Taxi%20Live%20Driver%20Account&body="+body;
+ location.href="https://wa.me/923406758952?text="+body;
 }
 </script>
 </body>
