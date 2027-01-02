@@ -29,6 +29,7 @@ footer{background:#04231e;color:#cfe8df;text-align:center;padding:30px 20px;line
 <label>Login as</label><select id="ltype"><option>User</option><option>Driver</option></select>
 <div id="gbtn" style="margin:18px 0"></div>
 <label>Your name</label><input id="lname" placeholder="Enter your name">
+<label>Gmail</label><input id="lgmail" type="email" placeholder="yourname@gmail.com">
 <label>Mobile number</label><input id="lmobile" placeholder="03xx xxxxxxx">
 <p><button class="btn" onclick="doLogin()">Login</button></p>
 <p class="small" id="lmsg">Login first, then booking will open. New user/driver? Create your account from the menu above.</p>
@@ -44,11 +45,11 @@ var GOOGLE_CLIENT_ID='1041973723394-dif1fit06dv6glff0b6vv59c7hkd78p9.apps.google
 function googleReady(){if(!window.google||GOOGLE_CLIENT_ID.indexOf('__')===0)return;
 google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:function(r){
 try{var p=JSON.parse(atob(r.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-document.getElementById('lname').value=p.name||'';
+document.getElementById('lname').value=p.name||'';document.getElementById('lgmail').value=p.email||'';
 document.getElementById('lmsg').textContent='Google login done: '+(p.email||'')+'. Now write your mobile number and press Login.';}catch(e){}}});
 google.accounts.id.renderButton(document.getElementById('gbtn'),{theme:'outline',size:'large',shape:'pill',text:'continue_with',width:300});}
 window.addEventListener('load',function(){setTimeout(googleReady,800);});
 function doLogin(){if(!val('lname')||!val('lmobile')){document.getElementById('lmsg').textContent='Please write your name and mobile number.';return;}
-localStorage.setItem('taxilive_login',JSON.stringify({type:val('ltype'),name:val('lname'),mobile:val('lmobile')}));
+localStorage.setItem('taxilive_login',JSON.stringify({type:val('ltype'),name:val('lname'),gmail:val('lgmail'),mobile:val('lmobile')}));
 location.href='/booking/';}
 </script></body></html>
